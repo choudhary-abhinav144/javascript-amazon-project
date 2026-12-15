@@ -1,5 +1,8 @@
 import {products} from '../data/products.js';
 import {cart} from '../data/cart.js';
+import { updateCartQuantity } from '../data/cart.js';
+let cartSize=updateCartQuantity();
+document.querySelector('.return-to-home-link').innerHTML=`${cartSize} items`;
 let cartSummaryHTML='';
 cart.forEach((addedItem)=>{
     let addedProduct;
