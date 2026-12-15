@@ -25,8 +25,8 @@ products.forEach((product)=>{
             $${(product.priceCents/100).toFixed(2)}
           </div>
 
-          <div class="product-quantity-container">
-            <select>
+          <div class="product-quantity-container" >
+            <select data-quantity-container="${product.id}">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -42,7 +42,7 @@ products.forEach((product)=>{
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart js-added-to-cart" data-added-id="${product.id}">
             <img src="images/icons/checkmark.png">
             Added
           </div>
@@ -53,22 +53,32 @@ products.forEach((product)=>{
         </div>`
 });
 document.querySelector('.js-products-grid').innerHTML=productsHTML;
+const addedTimeouts = {};
 document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
   button.addEventListener('click',()=>{
     const productId= button.dataset.productId;
+    clearTimeout(addedTimeouts[productId]); 
+
+    const quantitySelector = document.querySelector(`[data-quantity-container="${productId}"]`);
+    const quantity = Number(quantitySelector.value);
     let isproductthere = false;
     cart.forEach((item)=>{
       if(item.productId===productId){
         isproductthere=true;
-        item.quantity +=1;
+        item.quantity +=quantity;
       }
     });
     if(isproductthere===false){
       cart.push({
         productId:productId,
-        quantity:1
+        quantity:quantity
       });
     }
+    saveToStorage();  
+    document.querySelector(`[data-added-id="${productId}"]`).style.opacity=1;
+    addedTimeouts[productId]=setTimeout(()=>{
+      document.querySelector(`[data-added-id="${productId}"]`).style.opacity=0;
+    },2000);
     let cartSize=0;
     cart.forEach((item)=>{
       cartSize+=item.quantity;
