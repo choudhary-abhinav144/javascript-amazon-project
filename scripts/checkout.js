@@ -1,5 +1,5 @@
 import {products} from '../data/products.js';
-import {cart,removeFromCart,saveToStorage} from '../data/cart.js';
+import {cart,removeFromCart,saveToStorage,updateDeliveryOption} from '../data/cart.js';
 import { updateCartQuantity } from '../data/cart.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions } from '../data/deliveryOptions.js';
@@ -31,7 +31,7 @@ cart.forEach((addedItem)=>{
     const dateString=deliveryDate.format('dddd, MMMM D');
     cartSummaryHTML+=`
         <div class="cart-item-container js-cart-item-container-${addedItem.productId}">
-            <div class="delivery-date">
+            <div class="delivery-date js-delivery-date-${addedItem.productId}">
               Delivery date: ${dateString} 
             </div>
 
@@ -78,7 +78,9 @@ function deliveryOptionsHTML(addedItem){
     const priceString=deliveryOption.priceCents===0 ? 'FREE': `$${(deliveryOption.priceCents/100).toFixed(2)} -`;
     const isChecked=deliveryOption.id===addedItem.deliveryOptionId;
     html +=`
-            <div class="delivery-option">
+            <div class="delivery-option js-delivery-option"
+              data-product-id="${addedItem.productId}"
+              data-delivery-option-id="${deliveryOption.id}">
               <input type="radio" ${isChecked ? 'checked' : ''}
                 class="delivery-option-input"
                 name="delivery-option-${addedItem.productId}">
@@ -104,6 +106,20 @@ document.querySelectorAll('.js-delete-link').forEach((link)=>{
     let cartSize=updateCartQuantity();
     document.querySelector('.return-to-home-link').innerHTML=`${cartSize} items`;
     container.remove();
+  })
+})
+
+document.querySelectorAll('.js-delivery-option').forEach((element)=>{
+  element.addEventListener('click',()=>{
+    const {productId,deliveryOptionId}=element.dataset;
+    updateDeliveryOption(productId,deliveryOptionId);
+    const deliveryOption = deliveryOptions.find(
+      (option) => option.id === deliveryOptionId
+    );
+    const today=dayjs();
+    const deliveryDate=today.add(deliveryOption.deliveryDays,'days')
+    const dateString=deliveryDate.format('dddd, MMMM D');
+    document.querySelector(`.js-delivery-date-${productId}`).innerHTML=`Delivery date: ${dateString} `
   })
 })
 window.addEventListener('pageshow', (event) => {
