@@ -6,11 +6,21 @@ export function saveToStorage() {
 export function updateCartQuantity(){
   let cartSize=0;
   cart.forEach((item)=>{
-    cartSize+=item.quantity;
-    
+    cartSize+=item.quantity;  
   });
   if(document.querySelector('.js-cart-quantity')){
     document.querySelector('.js-cart-quantity').innerHTML=cartSize;
   }
+  saveToStorage();
   return cartSize;
+}
+export function removeFromCart(productId){
+  const newCart=[];
+  cart.forEach((cartItem)=>{
+    if(cartItem.productId!==productId){
+      newCart.push(cartItem)
+    }
+  });
+  cart=newCart;
+  saveToStorage();
 }
