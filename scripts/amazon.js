@@ -1,6 +1,6 @@
 import {cart,saveToStorage} from '../data/cart.js';
 import {products} from '../data/products.js';
-import { updateCartQuantity } from '../data/cart.js';
+import { updateCartQuantity,addToCart } from '../data/cart.js';
 updateCartQuantity();
 let productsHTML='';
 products.forEach((product)=>{
@@ -55,23 +55,7 @@ products.forEach((product)=>{
         </div>`
 });
 document.querySelector('.js-products-grid').innerHTML=productsHTML;
-function addToCart(productId){
-  const quantitySelector = document.querySelector(`[data-quantity-container="${productId}"]`);
-  const quantity = Number(quantitySelector.value);
-  let isproductthere = false;
-  cart.forEach((item)=>{
-    if(item.productId===productId){
-      isproductthere=true;
-      item.quantity +=quantity;
-    }
-  });
-  if(isproductthere===false){
-    cart.push({
-      productId:productId,
-      quantity:quantity
-    });
-  }
-}
+
 
 const addedTimeouts = {};
 document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
