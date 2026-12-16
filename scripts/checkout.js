@@ -5,7 +5,8 @@ import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions } from '../data/deliveryOptions.js';
 
 
-let cartSize=updateCartQuantity();
+function renderOrderSummary(){
+  let cartSize=updateCartQuantity();
 document.querySelector('.return-to-home-link').innerHTML=`${cartSize} items`;
 let cartSummaryHTML='';
 cart.forEach((addedItem)=>{
@@ -113,13 +114,7 @@ document.querySelectorAll('.js-delivery-option').forEach((element)=>{
   element.addEventListener('click',()=>{
     const {productId,deliveryOptionId}=element.dataset;
     updateDeliveryOption(productId,deliveryOptionId);
-    const deliveryOption = deliveryOptions.find(
-      (option) => option.id === deliveryOptionId
-    );
-    const today=dayjs();
-    const deliveryDate=today.add(deliveryOption.deliveryDays,'days')
-    const dateString=deliveryDate.format('dddd, MMMM D');
-    document.querySelector(`.js-delivery-date-${productId}`).innerHTML=`Delivery date: ${dateString} `
+    renderOrderSummary();
   })
 })
 window.addEventListener('pageshow', (event) => {
@@ -127,4 +122,5 @@ window.addEventListener('pageshow', (event) => {
   if (event.persisted || (nav && nav.type === 'back_forward')) {
     location.reload();
   }
-});
+});}
+renderOrderSummary()
