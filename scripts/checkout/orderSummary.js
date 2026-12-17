@@ -2,7 +2,7 @@ import {products} from '../../data/products.js'
 import {cart,removeFromCart,saveToStorage,updateDeliveryOption, updateCartQuantity } from '../../data/cart.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions } from '../../data/deliveryOptions.js';
-
+import { renderPaymentSummary } from './paymentSummary.js';
 
 export function renderOrderSummary(){
   let cartSize=updateCartQuantity();
@@ -114,6 +114,8 @@ document.querySelectorAll('.js-delivery-option').forEach((element)=>{
     const {productId,deliveryOptionId}=element.dataset;
     updateDeliveryOption(productId,deliveryOptionId);
     renderOrderSummary();
+    renderPaymentSummary();
+
   })
 })
 window.addEventListener('pageshow', (event) => {
