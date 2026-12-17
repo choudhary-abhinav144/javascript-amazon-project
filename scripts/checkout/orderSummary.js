@@ -106,6 +106,7 @@ document.querySelectorAll('.js-delete-link').forEach((link)=>{
     let cartSize=updateCartQuantity();
     document.querySelector('.return-to-home-link').innerHTML=`${cartSize} items`;
     container.remove();
+    renderPaymentSummary();
   })
 })
 
